@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<title>נכנסנו-יצאנו</title>
+<meta name="claude:search" content="הדגמה לחיצה בעברית של אפליקציית פרוטוקול כניסה ויציאה לדירה שכורה. עוברים חדר חדר, מצלמים, מסמנים תקין, פגום או חסר, רושמים מונים ומפתחות, חותמים ומשווים ביציאה מול תמונות הכניסה. כל הנתונים לדוגמה.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Rubik:wght@600;700&display=swap">
+<style>
+/* phone-width single column: header, progress, content, one primary action pinned at bottom */
+:root{--bg:#eef2f3;--card:#fff;--fg:#15262d;--mut:#52666e;--line:#d3dde0;--acc:#0b6477;--acc-fg:#fff;--ok:#1d6b40;--okbg:#dcf0e3;--bad:#8a4b00;--badbg:#fdebcc;--miss:#a32020;--missbg:#fbe0e0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a1e;--card:#18272d;--fg:#e6eef0;--mut:#a4b7be;--line:#30444c;--acc:#5cc3d6;--acc-fg:#06222a;--ok:#8ad9a8;--okbg:#16382a;--bad:#ffc76b;--badbg:#3d2e10;--miss:#ff9d9d;--missbg:#421c1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a1e;--card:#18272d;--fg:#e6eef0;--mut:#a4b7be;--line:#30444c;--acc:#5cc3d6;--acc-fg:#06222a;--ok:#8ad9a8;--okbg:#16382a;--bad:#ffc76b;--badbg:#3d2e10;--miss:#ff9d9d;--missbg:#421c1c;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:16px/1.5 Heebo,"Segoe UI",Arial,sans-serif;direction:rtl}
+#app{max-width:480px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 120px}
+h1,h2{font-family:Rubik,Heebo,Arial,sans-serif;margin:0;text-wrap:balance}h1{font-size:24px}h2{font-size:18px;margin-top:8px}
+.demo{background:var(--badbg);color:var(--bad);border-radius:8px;padding:6px 10px;font-size:13px}
+.top{display:flex;gap:10px;align-items:center;margin:12px 0}.top h1{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>.grow{flex:1;min-width:0}
+.mut{color:var(--mut);font-size:14px}
+button,.filebtn{font:inherit;font-weight:500;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,.filebtn:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+button.pri,.filebtn.pri{background:var(--acc);border-color:var(--acc);color:var(--acc-fg);font-weight:700}
+button[aria-pressed="true"]{border-width:2px}
+button.s-ok[aria-pressed="true"]{background:var(--okbg);color:var(--ok);border-color:var(--ok)}
+button.s-bad[aria-pressed="true"]{background:var(--badbg);color:var(--bad);border-color:var(--bad)}
+button.s-miss[aria-pressed="true"]{background:var(--missbg);color:var(--miss);border-color:var(--miss)}
+button.tpl[aria-pressed="true"]{border-color:var(--acc);color:var(--acc)}
+.bar{position:fixed;inset:auto 0 0;background:var(--card);border-top:1px solid var(--line);padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.bar>div{max-width:448px;margin:0 auto}.bar button{width:100%;font-size:18px;min-height:52px}
+input[type=text],input[type=tel],textarea{font:inherit;width:100%;box-sizing:border-box;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg);color:var(--fg)}
+label{font-size:14px;color:var(--mut);display:block}
+input[type=range]{accent-color:var(--acc)}
+video{width:100%;max-height:60vh;border-radius:10px;background:#000}
+#cam{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+#cam .view{position:relative;flex:1;min-height:0}#cam video,#cam img{position:absolute;inset:0;width:100%;height:100%;max-height:none;object-fit:contain;border-radius:0}#cam img{pointer-events:none}
+#cam .ctl{display:flex;flex-direction:column;gap:8px;padding:12px 16px}#cam label{color:#ddd}#toast{z-index:30}
+.filebtn{position:relative}.filebtn input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{min-height:96px;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:right}
+.tile.done{background:var(--okbg);border-color:var(--ok)}.tile.issue{background:var(--badbg);border-color:var(--bad)}
+.pill{font-size:13px;border-radius:99px;padding:2px 10px;background:var(--bg);color:var(--mut);white-space:nowrap}
+.pill.ok{background:var(--okbg);color:var(--ok)}.pill.bad{background:var(--badbg);color:var(--bad)}.pill.miss{background:var(--missbg);color:var(--miss)}
+progress{width:100%;height:10px;accent-color:var(--acc)}
+.photo{position:relative;border-radius:10px;overflow:hidden;background:var(--bg)}.photo img{display:block;width:100%}
+.photo .ghost{position:absolute;inset:0;height:100%;object-fit:cover}
+.mark{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid #ff2d2d;border-radius:50%;color:#fff;font-weight:700;text-align:center;line-height:34px;text-shadow:0 0 3px #000;pointer-events:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair figure{margin:0;min-width:0}.pair figcaption{font-size:13px;color:var(--mut)}
+canvas.sig{width:100%;height:130px;background:#fff;border:1px dashed #789;border-radius:10px;touch-action:none;display:block}
+.sigimg{max-width:200px;background:#fff;border-radius:6px}
+code{direction:ltr;unicode-bidi:isolate;overflow-wrap:anywhere;font-size:12px}
+#toast{position:fixed;left:16px;right:16px;bottom:96px;max-width:448px;margin:0 auto;background:var(--fg);color:var(--bg);border-radius:10px;padding:10px 14px;text-align:center}
+</style>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script>
+'use strict';
+const ITEMS={living:['קירות ותקרה','רצפה','חלונות ותריסים','דלת כניסה ומנעול','מזגן','שקעים ומפסקים'],kitchen:['ארונות ומגירות','משטח עבודה','כיור וברז','כיריים ותנור','מקרר','קירות וחיפוי'],bed:['קירות ותקרה','רצפה','חלון ותריס','ארון','מזגן','דלת'],bath:['אסלה וניאגרה','כיור וברז','מקלחת או אמבטיה','דוד ומים חמים','אריחים ורובה','אוורור'],balcony:['רצפה וניקוז','מעקה','תריס או רשת']};
+const R=(n,t)=>({n,t});
+const TPL={'2 חדרים':[R('סלון וכניסה','living'),R('מטבח','kitchen'),R('חדר שינה','bed'),R('מקלחת ושירותים','bath')],'3 חדרים':[R('סלון וכניסה','living'),R('מטבח','kitchen'),R('חדר שינה 1','bed'),R('חדר שינה 2','bed'),R('מקלחת ושירותים','bath'),R('מרפסת','balcony')],'4 חדרים':[R('סלון וכניסה','living'),R('מטבח','kitchen'),R('חדר שינה 1','bed'),R('חדר שינה 2','bed'),R('חדר שינה 3','bed'),R('מקלחת ושירותים','bath'),R('מרפסת','balcony')],'דירת סטודנטים':[R('חדר פרטי','bed'),R('סלון משותף','living'),R('מטבח משותף','kitchen'),R('מקלחת ושירותים','bath')]};
+const METERS=['מונה חשמל','מונה מים','מונה גז','מפתחות (כמות)'];
+const ST={ok:'תקין',bad:'פגום',miss:'חסר'};
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const now=()=>new Date().toLocaleString('he-IL',{dateStyle:'short',timeStyle:'short'});
+
+function sample(room,after){
+  const c=document.createElement('canvas');c.width=640;c.height=440;const g=c.getContext('2d');
+  const hue={living:42,kitchen:160,bed:215,bath:190,balcony:90}[room]??30;
+  g.fillStyle=`hsl(${hue} 30% 82%)`;g.fillRect(0,0,640,300);g.fillStyle='#a88a68';g.fillRect(0,300,640,140);
+  g.strokeStyle='#8d7152';for(let x=0;x<=640;x+=80){g.beginPath();g.moveTo(x,300);g.lineTo(x-60,440);g.stroke()}
+  g.fillStyle='#bfe0f2';g.fillRect(60,60,170,130);g.strokeStyle='#fff';g.lineWidth=8;g.strokeRect(60,60,170,130);g.beginPath();g.moveTo(145,60);g.lineTo(145,190);g.stroke();
+  g.fillStyle=`hsl(${hue} 25% 45%)`;g.fillRect(380,140,200,200);g.fillStyle='#eee';g.fillRect(470,230,8,30);g.fillRect(486,230,8,30);
+  if(after){g.strokeStyle='#4a2f20';g.lineWidth=4;g.beginPath();g.moveTo(300,40);g.lineTo(320,100);g.lineTo(298,140);g.lineTo(330,200);g.stroke();g.fillStyle='rgba(80,45,20,.55)';g.beginPath();g.ellipse(230,370,60,24,0,0,7);g.fill()}
+  g.fillStyle='rgba(0,0,0,.6)';g.fillRect(0,0,190,34);g.fillStyle='#fff';g.font='18px sans-serif';g.direction='rtl';g.fillText('תמונת דוגמה',180,23);
+  return c.toDataURL('image/jpeg',.8);
+}
+const newRooms=t=>TPL[t].map(r=>({n:r.n,t:r.t,photo:null,marks:[],items:ITEMS[r.t].map(n=>({n,s:null,note:''})),exit:{photo:null,changed:null,note:''}}));
+const newApt=()=>({addr:'',tenant:'',phone:'',owner:'',tpl:'3 חדרים',rooms:newRooms('3 חדרים'),meters:METERS.map(n=>({n,v:'',photo:null,out:''})),tnote:'',sigs:{owner:null,tenant:null},locked:null,hash:'',exitDone:null});
+function exampleApt(){
+  const a=newApt();Object.assign(a,{addr:'רחוב הדוגמה 12, דירה 4',tenant:'שוכר לדוגמה',owner:'מנהל לדוגמה',phone:'050-0000000'});
+  a.rooms.forEach(r=>{r.photo=sample(r.t,false);r.items.forEach(i=>i.s='ok')});
+  a.rooms[1].items[1].s='bad';a.rooms[1].items[1].note='שריטה קטנה ליד הכיור';
+  a.meters.forEach((m,i)=>m.v=['14520','873','211','3'][i]);
+  a.sigs={owner:{name:a.owner,at:'01/01/2026'},tenant:{name:a.tenant,at:'01/01/2026'}};a.locked='01/01/2026 (דוגמה)';return a;
+}
+let apts=[exampleApt()],cur=null,screen='home',ri=0,confirmKey='';
+
+const app=document.getElementById('app');
+let tt;function toast(m){const e=document.getElementById('toast');e.textContent=m;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2600)}
+function go(s){screen=s;confirmKey='';render();scrollTo(0,0)}
+const roomDone=r=>r.items.every(i=>i.s);
+const roomIssues=r=>r.items.filter(i=>i.s==='bad'||i.s==='miss');
+const head=(t,back)=>`<div class="top">${back?`<button data-a="go" data-v="${back}" aria-label="חזרה">→ חזרה</button>`:''}<h1>${t}</h1></div>`;
+const bar=(t,a,v='')=>`<div class="bar"><div><button class="pri" data-a="${a}" data-v="${v}">${t}</button></div></div>`;
+const fileBtn=(label,key,pri,kind='image')=>`<span class="filebtn grow ${pri?'pri':''}">${label}<input type="file" accept="${kind}/*" capture="environment" data-file="${key}" data-kind="${kind}" aria-label="${label}"></span>`;
+const camera=(key,o,pri)=>fileBtn(o.photo?'📷 תמונה חדשה':'📷 צלם תמונה',key,pri&&!o.photo)+fileBtn(o.video?'🎥 סרטון חדש':'🎥 צלם וידאו',key,false,'video');
+const videoView=(o,label)=>o.video?`<video src="${o.video.url}" controls playsinline preload="metadata" aria-label="${label}"></video>`:'';
+const photoView=(src,marks,alt,tap)=>`<div class="photo" ${tap?'data-tap="1"':''}><img src="${src}" alt="${alt}">${marks.map((m,i)=>`<span class="mark" style="left:${m.x}%;top:${m.y}%">${i+1}</span>`).join('')}</div>`;
+
+const V={
+home(){return `<div class="demo">הדגמה בלבד. הנתונים לדוגמה, שום דבר לא נשמר ולא נשלח, ורענון מאפס הכול.</div>${head('הדירות שלי')}
+<div class="stack">${apts.map((a,i)=>`<div class="card"><div class="row"><strong class="grow">${esc(a.addr||'דירה ללא כתובת')}</strong><span class="pill ${a.exitDone?'':a.locked?'ok':'bad'}">${a.exitDone?'יצאו':a.locked?'כניסה נעולה':'בתהליך'}</span></div><div class="mut">${esc(a.tenant||'אין שם שוכר')} · ${a.tpl}</div>
+<div class="row">${a.locked?`<button data-a="report" data-v="${i}">דוח כניסה</button><button class="pri" data-a="exit" data-v="${i}">${a.exitDone?'דוח יציאה':'התחל יציאה'}</button>`:`<button class="pri" data-a="resume" data-v="${i}">המשך</button>`}</div></div>`).join('')}</div>${bar('מסירה חדשה','new')}`},
+open(){const a=cur;return `${head('פתיחה','home')}<div class="stack"><div class="card">
+${[['addr','כתובת הדירה','text'],['owner','שם המשכיר או המנהל','text'],['tenant','שם השוכר','text'],['phone','טלפון השוכר','tel']].map(([k,l,t])=>`<div><label for="f-${k}">${l}</label><input id="f-${k}" type="${t}" data-f="${k}" value="${esc(a[k])}" autocomplete="off"></div>`).join('')}</div>
+<h2>איזו דירה?</h2><div class="row">${Object.keys(TPL).map(t=>`<button class="tpl" aria-pressed="${a.tpl===t}" data-a="tpl" data-v="${t}">${t}</button>`).join('')}</div></div>${bar('לחדרים','go','rooms')}`},
+rooms(){const a=cur,d=a.rooms.filter(roomDone).length;return `${head('מפת החדרים','home')}<div class="stack"><div><div class="mut">${d} מתוך ${a.rooms.length} חדרים הושלמו</div><progress max="${a.rooms.length}" value="${d}">${d}</progress></div>
+<div class="tiles">${a.rooms.map((r,i)=>{const n=roomIssues(r).length;return `<button class="tile ${n?'issue':roomDone(r)?'done':''}" data-a="room" data-v="${i}"><strong>${r.n}</strong><span class="mut">${n?n+' ליקויים':roomDone(r)?'תקין':'טרם נבדק'}${r.photo||r.video?' · צולם':''}</span></button>`}).join('')}
+<button class="tile ${a.meters.every(m=>m.v)?'done':''}" data-a="go" data-v="meters"><strong>מונים ומפתחות</strong><span class="mut">${a.meters.filter(m=>m.v).length} מתוך ${a.meters.length}</span></button></div></div>${bar('לסיכום','go','summary')}`},
+room(){const r=cur.rooms[ri];return `${head(r.n,'rooms')}<div class="stack"><div class="card">
+${r.photo?photoView(r.photo,r.marks,'תמונת '+r.n,true)+`<div class="mut">נגיעה בתמונה מסמנת ליקוי.</div>`:''}${videoView(r,'וידאו '+r.n)}
+<div class="row">${camera('room',r,true)}<button data-a="sample">תמונת דוגמה</button>${r.marks.length?'<button data-a="unmark">בטל סימון</button>':''}</div></div>
+<button data-a="allok">✓ הכול תקין בחדר</button>
+${r.items.map((it,j)=>`<div class="card"><strong>${it.n}</strong><div class="row" role="group" aria-label="מצב ${it.n}">${Object.entries(ST).map(([k,l])=>`<button class="s-${k} grow" aria-pressed="${it.s===k}" data-a="st" data-v="${j}:${k}">${l}</button>`).join('')}</div>
+${it.s==='bad'||it.s==='miss'?`<input type="text" data-note="${j}" value="${esc(it.note)}" placeholder="מה בדיוק?" aria-label="הערה על ${it.n}">`:''}</div>`).join('')}</div>${bar(ri<cur.rooms.length-1?'החדר הבא':'למונים ומפתחות','next')}`},
+meters(){return `${head('מונים ומפתחות','rooms')}<div class="stack">${cur.meters.map((m,i)=>`<div class="card"><label for="m${i}">${m.n}</label><input id="m${i}" type="text" inputmode="numeric" data-meter="${i}" value="${esc(m.v)}">${m.photo?photoView(m.photo,[],m.n):''}${videoView(m,'וידאו '+m.n)}<div class="row">${camera('meter:'+i,m)}</div></div>`).join('')}</div>${bar('לסיכום','go','summary')}`},
+summary(){const a=cur,rows=[];a.rooms.forEach((r,i)=>{if(!roomDone(r))rows.push([i,r.n,`${r.items.filter(x=>!x.s).length} פריטים לא נבדקו`,'']);if(!r.photo&&!r.video)rows.push([i,r.n,'אין תמונה או וידאו','']);roomIssues(r).forEach(x=>rows.push([i,r.n,`${x.n}: ${ST[x.s]}${x.note?', '+esc(x.note):''}`,x.s]))});
+const mm=a.meters.filter(m=>!m.v).map(m=>m.n);
+return `${head('סיכום','rooms')}<div class="stack">${rows.map(([i,n,t,c])=>`<button class="card" data-a="room" data-v="${i}"><span><strong>${n}</strong> <span class="pill ${c}">${t}</span></span></button>`).join('')}
+${mm.length?`<button class="card" data-a="go" data-v="meters">חסר: ${mm.join(', ')}</button>`:''}${!rows.length&&!mm.length?'<div class="card">הכול נבדק, אין ליקויים.</div>':'<div class="mut">אפשר לחתום גם כך. מה שלא נבדק יופיע בדוח כ"לא נבדק".</div>'}</div>${bar('לחתימות','go','sign')}`},
+sign(){const a=cur;const block=(k,title)=>a.sigs[k]?`<div class="card"><strong>${title}: ${esc(a.sigs[k].name)}</strong><span class="pill ok">חתם ${a.sigs[k].at}</span><button data-a="unsig" data-v="${k}">בטל חתימה</button></div>`
+:`<div class="card"><strong>${title}</strong><canvas class="sig" data-sig="${k}" width="600" height="180" aria-label="משטח חתימה: ${title}"></canvas><label for="n-${k}">שם מלא (אפשר לאשר בהקלדה במקום ציור)</label><input type="text" id="n-${k}" value="${esc(a[k])}"><div class="row"><button class="pri" data-a="sig" data-v="${k}">אשר חתימה</button><button data-a="clear" data-v="${k}">נקה</button></div></div>`;
+return `${head('חתימות','summary')}<div class="stack">${block('owner','המשכיר')}<div class="card"><label for="tn">הערות השוכר לפני חתימה</label><textarea id="tn" data-f="tnote" rows="2">${esc(a.tnote)}</textarea></div>${block('tenant','השוכר')}
+<button data-a="wa">שלח לשוכר קישור בוואטסאפ</button>${confirmKey==='wa'?`<div class="card"><span class="mut">כך תיראה ההודעה (בהדגמה לא נשלח כלום):</span><div>שלום ${esc(a.tenant||'')}, פרוטוקול הכניסה לדירה ב${esc(a.addr||'...')} מוכן. אפשר לעבור, להוסיף הערות ולחתום: [קישור פרטי]</div></div>`:''}
+${confirmKey==='lock'?'<div class="card">השוכר לא חתם. הדוח יינעל ויסומן "השוכר לא חתם". ללחוץ שוב על הכפתור התחתון כדי לאשר.</div>':''}</div>${bar('נעל והפק דוח','lock')}`},
+report(){const a=cur;return `${head('דוח כניסה','home')}<div class="stack"><div class="card"><strong>${esc(a.addr)}</strong><div>משכיר: ${esc(a.owner)} · שוכר: ${esc(a.tenant)}</div><div class="mut">ננעל: ${a.locked}</div>
+<span class="pill ${a.sigs.tenant?'ok':'miss'}">${a.sigs.tenant?'שני הצדדים חתמו':'השוכר לא חתם'}</span>${a.hash?`<div class="mut">טביעה דיגיטלית (SHA-256): <code>${a.hash}</code></div>`:''}</div>
+${a.rooms.map(r=>`<div class="card"><h2>${r.n}</h2>${r.photo?photoView(r.photo,r.marks,r.n):''}${videoView(r,'וידאו '+r.n)}${r.video?`<div class="mut">טביעת הסרטון: <code>${r.video.hash}</code></div>`:''}${!r.photo&&!r.video?'<span class="mut">אין תיעוד מצולם</span>':''}<div>${r.items.map(i=>`<div class="row"><span class="grow">${i.n}${i.note?`: ${esc(i.note)}`:''}</span><span class="pill ${i.s||''}">${ST[i.s]||'לא נבדק'}</span></div>`).join('')}</div></div>`).join('')}
+<div class="card"><h2>מונים ומפתחות</h2>${a.meters.map(m=>`<div>${m.n}: <bdi>${esc(m.v)||'לא נרשם'}</bdi></div>${m.photo?photoView(m.photo,[],m.n):''}${videoView(m,'וידאו '+m.n)}`).join('')}</div>${a.tnote?`<div class="card"><h2>הערות השוכר</h2>${esc(a.tnote)}</div>`:''}
+<div class="mut">במוצר האמיתי יופק כאן PDF עם לוגו, שיישלח לשני הצדדים.</div></div>${bar('חזרה לדירות','go','home')}`},
+exit(){const a=cur,n=a.rooms.filter(r=>r.exit.changed!==null).length;return `${head('יציאה','home')}<div class="stack"><div><div class="mut">${n} מתוך ${a.rooms.length} חדרים הושוו</div><progress max="${a.rooms.length}" value="${n}">${n}</progress></div><div class="tiles">
+${a.rooms.map((r,i)=>`<button class="tile ${r.exit.changed?'issue':r.exit.changed===false?'done':''}" data-a="xroom" data-v="${i}"><strong>${r.n}</strong><span class="mut">${r.exit.changed?'יש שינוי':r.exit.changed===false?'ללא שינוי':'טרם הושווה'}</span></button>`).join('')}</div>
+<div class="card"><h2>מונים ביציאה</h2>${a.meters.map((m,i)=>`<div><label for="o${i}">${m.n} (בכניסה: <bdi>${esc(m.v)||'לא נרשם'}</bdi>)</label><input id="o${i}" type="text" inputmode="numeric" data-out="${i}" value="${esc(m.out)}"></div>`).join('')}</div></div>${bar('דוח הבדלים','go','diff')}`},
+xroom(){const r=cur.rooms[ri],x=r.exit;return `${head(r.n,'exit')}<div class="stack"><div class="card">
+${!r.photo&&!r.video?'<div>לא צולם דבר בכניסה, אין מול מה להשוות.</div>':''}${r.video?'<div class="mut">וידאו מהכניסה</div>'+videoView(r,'וידאו כניסה'):''}${x.video?'<div class="mut">וידאו מהיציאה</div>'+videoView(x,'וידאו יציאה'):''}
+${x.photo&&r.photo?`<div class="photo"><img src="${x.photo}" alt="תמונת יציאה"><img class="ghost" id="ghost" src="${r.photo}" alt="" style="opacity:.5"></div><label for="op">שקיפות תמונת הכניסה</label><input id="op" type="range" min="0" max="100" value="50" style="width:100%">
+<div class="pair"><figure>${photoView(r.photo,r.marks,'כניסה')}<figcaption>כניסה</figcaption></figure><figure>${photoView(x.photo,[],'יציאה')}<figcaption>יציאה</figcaption></figure></div>`
+:r.photo?photoView(r.photo,r.marks,'תמונת כניסה')+'<div class="mut">זו תמונת הכניסה. צלם מאותה זווית.</div>':x.photo?photoView(x.photo,[],'תמונת יציאה'):''}
+<div class="row">${camera('xroom',x,true)}<button data-a="xsample">תמונת דוגמה</button></div></div>
+<div class="row"><button class="s-ok grow" aria-pressed="${x.changed===false}" data-a="same">ללא שינוי</button><button class="s-bad grow" aria-pressed="${x.changed===true}" data-a="changed">יש שינוי</button></div>
+${x.changed?`<input type="text" id="xn" data-xnote="1" value="${esc(x.note)}" placeholder="מה השתנה?" aria-label="תיאור השינוי">`:''}</div>${bar('חזרה לרשימת החדרים','go','exit')}`},
+diff(){const a=cur,ch=a.rooms.filter(r=>r.exit.changed),un=a.rooms.filter(r=>r.exit.changed===null);return `${head('דוח הבדלים',a.exitDone?'home':'exit')}<div class="stack"><div class="card"><strong>${esc(a.addr)}</strong><div>${ch.length} חדרים עם שינוי · ${un.length} לא הושוו</div>${un.length?`<div class="mut">לא הושוו: ${un.map(r=>r.n).join(', ')}</div>`:''}</div>
+${ch.map(r=>`<div class="card"><h2>${r.n}</h2><div>${esc(r.exit.note)||'לא נכתב תיאור'}</div><div class="pair">${r.photo?`<figure>${photoView(r.photo,r.marks,'כניסה')}<figcaption>כניסה</figcaption></figure>`:''}${r.exit.photo?`<figure>${photoView(r.exit.photo,[],'יציאה')}<figcaption>יציאה</figcaption></figure>`:''}</div>${r.video?'<div class="mut">וידאו כניסה</div>'+videoView(r,'וידאו כניסה'):''}${r.exit.video?'<div class="mut">וידאו יציאה</div>'+videoView(r.exit,'וידאו יציאה'):''}</div>`).join('')}
+<div class="card"><h2>מונים ומפתחות</h2>${a.meters.map(m=>`<div>${m.n}: <bdi>${esc(m.v)||'?'}</bdi> ← <bdi>${esc(m.out)||'לא נרשם'}</bdi></div>`).join('')}</div>
+<div class="mut">הדוח מציג עובדות. ההחלטה אם זה בלאי סביר או נזק היא של הצדדים.</div></div>${a.exitDone?bar('חזרה לדירות','go','home'):bar('סיים יציאה','finish')}`}
+};
+function render(){app.innerHTML=V[screen]();document.querySelectorAll('canvas.sig').forEach(pad)}
+
+function pad(c){const g=c.getContext('2d');g.lineWidth=4;g.lineCap='round';g.strokeStyle='#112';let d=false;
+  const p=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  c.onpointerdown=e=>{d=true;c.setPointerCapture(e.pointerId);g.beginPath();g.moveTo(...p(e))};
+  c.onpointermove=e=>{if(d){g.lineTo(...p(e));g.stroke();c.dataset.ink=1}};
+  c.onpointerup=c.onpointercancel=()=>d=false}
+async function digest(a){try{const t=JSON.stringify([a.addr,a.owner,a.tenant,a.tnote,a.locked,a.sigs,a.meters.map(m=>[m.v,m.photo,m.video?.hash]),a.rooms.map(r=>[r.n,r.photo,r.video?.hash,r.marks,r.items])]);const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')}catch(e){return''}}
+
+const A={
+  go:v=>go(v),
+  new(){cur=newApt();apts.push(cur);go('open')},
+  resume(v){cur=apts[v];go('rooms')},report(v){cur=apts[v];go('report')},
+  exit(v){cur=apts[v];go(cur.exitDone?'diff':'exit')},
+  tpl(v){if(cur.tpl===v)return;if(cur.rooms.some(r=>r.photo||r.items.some(i=>i.s)||r.video)){toast('כבר התחלת לתעד, אי אפשר להחליף תבנית');return}cur.tpl=v;cur.rooms=newRooms(v);render()},
+  room(v){ri=+v;go('room')},xroom(v){ri=+v;go('xroom')},
+  sample(){const r=cur.rooms[ri];r.photo=sample(r.t,false);r.marks=[];render()},
+  xsample(){const r=cur.rooms[ri];r.exit.photo=sample(r.t,true);render()},
+  unmark(){cur.rooms[ri].marks.pop();unsign();render()},
+  allok(){cur.rooms[ri].items.forEach(i=>{if(!i.s)i.s='ok'});unsign();render();toast('כל מה שלא סומן, סומן כתקין')},
+  st(v){const[j,k]=v.split(':'),it=cur.rooms[ri].items[j];it.s=it.s===k?null:k;unsign();render()},
+  next(){if(ri<cur.rooms.length-1){ri++;go('room')}else go('meters')},
+  sig(v){const c=document.querySelector(`canvas[data-sig="${v}"]`),name=document.getElementById('n-'+v).value.trim();if(!name){toast('צריך לכתוב שם מלא');return}cur.sigs[v]={name,at:now(),img:c.dataset.ink?c.toDataURL():null};render()},
+  clear(v){const c=document.querySelector(`canvas[data-sig="${v}"]`);c.getContext('2d').clearRect(0,0,c.width,c.height);delete c.dataset.ink},
+  unsig(v){cur.sigs[v]=null;render()},
+  wa(){confirmKey='wa';render()},
+  async lock(){const a=cur;if(!a.sigs.owner){toast('חסרה חתימת המשכיר');return}if(!a.sigs.tenant&&confirmKey!=='lock'){confirmKey='lock';render();return}a.locked=now();a.hash=await digest(a);go('report')},
+  same(){cur.rooms[ri].exit.changed=false;render()},changed(){cur.rooms[ri].exit.changed=true;render()},
+  finish(){cur.exitDone=now();go('home');toast('היציאה נסגרה (בהדגמה)')}
+};
+// any edit before locking voids signatures, so nobody signs one version and locks another
+function unsign(){if(cur&&!cur.locked&&(cur.sigs.owner||cur.sigs.tenant)){cur.sigs={owner:null,tenant:null};toast('התוכן השתנה, צריך לחתום מחדש')}}
+
+app.addEventListener('click',e=>{
+  const b=e.target.closest('[data-a]');if(b){A[b.dataset.a](b.dataset.v);return}
+  const t=e.target.closest('[data-tap]');if(t){const r=t.getBoundingClientRect();cur.rooms[ri].marks.push({x:(e.clientX-r.left)/r.width*100,y:(e.clientY-r.top)/r.height*100});unsign();render()}
+});
+app.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+  if(t.id==='op'){document.getElementById('ghost').style.opacity=t.value/100;return}
+  if(d.f){cur[d.f]=t.value}else if(d.note!==undefined){cur.rooms[ri].items[d.note].note=t.value}else if(d.meter!==undefined){cur.meters[d.meter].v=t.value}else if(d.out!==undefined){cur.meters[d.out].out=t.value;return}else if(d.xnote){cur.rooms[ri].exit.note=t.value;return}else return;
+  if(!cur.locked&&(cur.sigs.owner||cur.sigs.tenant)){unsign();if(screen==='sign'){const pos=t.selectionStart;render();const n=document.getElementById(t.id);n.focus();n.setSelectionRange(pos,pos)}}
+});
+app.addEventListener('change',e=>{const d=e.target.dataset,f=e.target.files&&e.target.files[0];if(d.file&&f)ingest(d.file,d.kind,f)});
+function ingest(k,kind,f){
+  const a=cur,i=ri,target=k==='room'?a.rooms[i]:k==='xroom'?a.rooms[i].exit:a.meters[k.split(':')[1]];
+  if(kind==='video'){if(!f.type.startsWith('video/')){toast('זה לא קובץ וידאו');return}
+    f.arrayBuffer().then(buf=>crypto.subtle.digest('SHA-256',buf)).then(h=>{target.video={url:URL.createObjectURL(f),hash:[...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,'0')).join('')};if(k!=='xroom')unsign();render();toast('הסרטון נשמר')}).catch(()=>toast('לא הצלחתי לקרוא את הסרטון'));return}
+  const url=URL.createObjectURL(f),img=new Image();
+  img.onload=()=>{const s=Math.min(1,900/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);const data=c.toDataURL('image/jpeg',.75);URL.revokeObjectURL(url);
+    if(k==='room'){a.rooms[i].photo=data;a.rooms[i].marks=[];unsign()}else if(k==='xroom')a.rooms[i].exit.photo=data;else{a.meters[k.split(':')[1]].photo=data;unsign()}render()};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast('לא הצלחתי לקרוא את התמונה')};img.src=url}
+
+// live camera: needs https and a real browser; falls back to the file input when blocked
+let noLive=false,cam=null;
+app.addEventListener('click',e=>{const inp=e.target.closest('input[data-file]');if(!inp||noLive||!navigator.mediaDevices?.getUserMedia)return;e.preventDefault();openCam(inp.dataset.file,inp.dataset.kind)});
+async function openCam(key,kind){
+  if(cam)return;const me=cam={key,kind};const video={facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}};
+  let stream,silent=false;
+  try{try{stream=await navigator.mediaDevices.getUserMedia({video,audio:kind==='video'})}catch(err){if(kind!=='video')throw err;stream=await navigator.mediaDevices.getUserMedia({video});silent=true}}
+  catch(err){cam=null;noLive=true;toast('המצלמה חסומה. אשר הרשאה ורענן, או לחץ שוב לצירוף קובץ');return}
+  const ghost=key==='xroom'&&kind==='image'?cur.rooms[ri].photo:null;
+  const el=document.createElement('div');el.id='cam';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','מצלמה');
+  el.innerHTML=`<div class="view"><video autoplay muted playsinline></video>${ghost?`<img src="${ghost}" alt="" style="opacity:.4">`:''}</div>
+  <div class="ctl">${ghost?'<label for="gop">שקיפות תמונת הכניסה</label><input id="gop" type="range" min="0" max="80" value="40">':''}<div id="clock" aria-live="polite">${silent?'בלי קול (המיקרופון לא אושר)':''}</div>
+  <div class="row"><button id="shot" class="pri grow" disabled>${kind==='video'?'● התחל הקלטה':'📷 צלם'}</button><button id="shut">ביטול</button></div></div>`;
+  document.body.appendChild(el);Object.assign(me,{el,stream});
+  const v=el.querySelector('video'),shot=el.querySelector('#shot');v.srcObject=stream;v.onloadedmetadata=()=>{shot.disabled=false;shot.focus()};
+  if(ghost)el.querySelector('#gop').oninput=ev=>el.querySelector('img').style.opacity=ev.target.value/100;
+  el.querySelector('#shut').onclick=()=>closeCam();
+  shot.onclick=()=>{
+    if(kind==='image'){shot.disabled=true;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{if(cam!==me)return;closeCam();ingest(key,kind,b)},'image/jpeg',.9);return}
+    if(me.rec){me.rec.stop();return}
+    const chunks=[],rec=me.rec=new MediaRecorder(stream,{videoBitsPerSecond:2500000});let sec=0;
+    rec.ondataavailable=ev=>{if(ev.data.size)chunks.push(ev.data)};
+    rec.onstop=()=>{if(cam!==me)return;const b=new Blob(chunks,{type:rec.mimeType||'video/webm'});closeCam();ingest(key,kind,b)};
+    rec.start(500);shot.textContent='■ עצור ושמור';const clock=el.querySelector('#clock');clock.textContent='מקליט 0 / 30 שניות';
+    me.timer=setInterval(()=>{clock.textContent=`מקליט ${++sec} / 30 שניות`;if(sec>=30){clearInterval(me.timer);rec.stop()}},1000);
+  };
+}
+function closeCam(){const c=cam;if(!c)return;cam=null;clearInterval(c.timer);if(c.rec&&c.rec.state!=='inactive')c.rec.stop();c.stream?.getTracks().forEach(t=>t.stop());c.el?.remove()}
+addEventListener('pagehide',closeCam);
+render();
+</script>
+
+</body>
+</html>
